@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Monétisé — Guide Complet Afrique</title>
+<style>
+  /* ── TOKENS ─────────────────────────────────────── */
+  :root {
+    --black:   #0D0D0D;
+    --white:   #FFFFFF;
+    --gray-50: #F7F7F7;
+    --gray-100:#EDEDED;
+    --gray-400:#AAAAAA;
+    --gray-600:#555555;
+    --gray-800:#222222;
+    --red:     #FE2C55;
+    --cyan:    #00C4C0;
+    --gold:    #F5A623;
+    --green:   #18C97A;
+
+    --font-display: 'Georgia', 'Times New Roman', serif;
+    --font-body:    'Helvetica Neue', Arial, sans-serif;
+
+    --radius: 10px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.13);
+  }
+
+  /* ── RESET ──────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--gray-800);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── LAYOUT ─────────────────────────────────────── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .container--wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── TOPBAR ─────────────────────────────────────── */
+  .topbar {
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .topbar span { color: var(--cyan); }
+
+  /* ── NAV ─────────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: bold; color: var(--black);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo .dot { color: var(--red); }
+  .nav-cta {
+    background: var(--red); color: var(--white);
+    padding: 9px 22px; border-radius: 6px;
+    font-size: 14px; font-weight: 700;
+    transition: background 0.2s, transform 0.15s;
+    cursor: pointer; border: none;
+  }
+  .nav-cta:hover { background: #e0173c; transform: translateY(-1px); }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 72px 24px 64px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--white); border: 1px solid var(--gray-100);
+    color: var(--gray-600); font-size: 12px; font-weight: 600;
+    padding: 5px 14px; border-radius: 100px;
+    margin-bottom: 28px; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: bold; line-height: 1.15;
+    color: var(--black); margin-bottom: 16px;
+    max-width: 720px; margin-left: auto; margin-right: auto;
+  }
+  .hero h1 em { font-style: normal; color: var(--red); }
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--gray-600); max-width: 560px;
+    margin: 0 auto 40px; line-height: 1.55;
+  }
+  .hero-cta-group { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    padding: 16px 36px; border-radius: 8px;
+    font-size: 17px; font-weight: 700;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    cursor: pointer; border: none; box-shadow: 0 4px 16px rgba(254,44,85,0.3);
+  }
+  .btn-primary:hover { background: #e0173c; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(254,44,85,0.4); }
+  .btn-ghost {
+    background: transparent; color: var(--gray-600);
+    padding: 16px 28px; border-radius: 8px;
+    font-size: 16px; font-weight: 600; cursor: pointer;
+    border: 1.5px solid var(--gray-100);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gray-400); color: var(--black); }
+  .hero-note {
+    margin-top: 16px; font-size: 13px;
+    color: var(--gray-400); text-align: center;
+  }
+
+  /* ── STATS BAR ────────────────────────────────────── */
+  .stats {
+    background: var(--black); color: var(--white);
+    padding: 32px 24px;
+  }
+  .stats-grid {
+    max-width: 860px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  }
+  .stat-item {
+    text-align: center; padding: 0 24px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 36px; font-weight: bold;
+    color: var(--cyan); line-height: 1.1;
+  }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+
+  /* ── SECTION GÉNÉRIQUE ────────────────────────────── */
+  section { padding: 72px 24px; }
+  .section-eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: bold; line-height: 1.2;
+    color: var(--black); margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 17px; color: var(--gray-600);
+    max-width: 560px; line-height: 1.6;
+  }
+
+  /* ── PROBLÈME ─────────────────────────────────────── */
+  .problem { background: var(--white); }
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px; margin-top: 40px;
+  }
+  .problem-card {
+    background: var(--gray-50); border: 1px solid var(--gray-100);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .problem-card .icon { font-size: 28px; margin-bottom: 12px; }
+  .problem-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .problem-card p { font-size: 14px; color: var(--gray-600); line-height: 1.5; }
+
+  /* ── CONTENU EBOOK ───────────────────────────────── */
+  .content-section { background: var(--gray-50); border-top: 1px solid var(--gray-100); }
+  .chapters-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px; margin-top: 40px;
+  }
+  .chapter-card {
+    background: var(--white); border: 1px solid var(--gray-100);
+    border-radius: var(--radius); padding: 20px 22px;
+    display: flex; align-items: flex-start; gap: 14px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .chapter-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .chapter-num {
+    flex-shrink: 0; width: 34px; height: 34px;
+    background: var(--red); color: var(--white);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+  }
+  .chapter-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .chapter-info p { font-size: 13px; color: var(--gray-600); line-height: 1.45; }
+
+  /* ── POUR QUI ─────────────────────────────────────── */
+  .for-who { background: var(--white); }
+  .audience-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px; margin-top: 40px;
+  }
+  .audience-card {
+    border: 2px solid var(--gray-100); border-radius: var(--radius);
+    padding: 22px 20px; text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .audience-card:hover { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,196,192,0.1); }
+  .audience-card .emoji { font-size: 32px; margin-bottom: 10px; }
+  .audience-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .audience-card p { font-size: 13px; color: var(--gray-600); }
+
+  /* ── BONUS ─────────────────────────────────────────── */
+  .bonus-section {
+    background: linear-gradient(135deg, #0D0D0D 0%, #1a1a2e 100%);
+    color: var(--white);
+  }
+  .bonus-section .section-title { color: var(--white); }
+  .bonus-section .section-sub { color: rgba(255,255,255,0.6); }
+  .bonus-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px; margin-top: 40px;
+  }
+  .bonus-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .bonus-card .bonus-icon { font-size: 26px; margin-bottom: 12px; }
+  .bonus-card h4 { font-size: 14px; font-weight: 700; color: var(--cyan); margin-bottom: 6px; }
+  .bonus-card p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+  .bonus-badge {
+    display: inline-block; background: var(--gold);
+    color: var(--black); font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px; margin-top: 8px;
+  }
+
+  /* ── TÉMOIGNAGES ──────────────────────────────────── */
+  .testimonials { background: var(--gray-50); border-top: 1px solid var(--gray-100); }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; margin-top: 40px;
+  }
+  .testi-card {
+    background: var(--white); border: 1px solid var(--gray-100);
+    border-radius: var(--radius); padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .stars { color: var(--gold); font-size: 16px; margin-bottom: 12px; }
+  .testi-text { font-size: 14px; color: var(--gray-600); line-height: 1.6; margin-bottom: 16px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px; color: var(--white); flex-shrink: 0;
+  }
+  .testi-name { font-size: 13px; font-weight: 700; }
+  .testi-loc { font-size: 12px; color: var(--gray-400); }
+
+  /* ── PRIX ─────────────────────────────────────────── */
+  .pricing {
+    background: var(--white);
+    text-align: center;
+  }
+  .price-card {
+    max-width: 480px; margin: 40px auto 0;
+    border: 2px solid var(--black); border-radius: 14px;
+    overflow: hidden; box-shadow: var(--shadow-lg);
+  }
+  .price-header {
+    background: var(--black); color: var(--white);
+    padding: 28px 32px 24px;
+  }
+  .price-header h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .price-header p { font-size: 13px; color: rgba(255,255,255,0.55); }
+  .price-body { padding: 32px; }
+  .price-old { font-size: 15px; color: var(--gray-400); text-decoration: line-through; margin-bottom: 4px; }
+  .price-main {
+    font-family: var(--font-display);
+    font-size: 56px; font-weight: bold; color: var(--black);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .price-currency { font-size: 22px; vertical-align: super; }
+  .price-note { font-size: 13px; color: var(--gray-400); margin-bottom: 28px; }
+  .price-features { text-align: left; margin-bottom: 28px; }
+  .price-feature {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid var(--gray-100);
+    font-size: 14px;
+  }
+  .price-feature:last-child { border-bottom: none; }
+  .check { color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .price-cta {
+    width: 100%; background: var(--red); color: var(--white);
+    padding: 16px; border-radius: 8px; border: none;
+    font-size: 17px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(254,44,85,0.3);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .price-cta:hover { background: #e0173c; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(254,44,85,0.4); }
+  .price-guarantee {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; margin-top: 20px;
+    font-size: 13px; color: var(--gray-600);
+  }
+
+  /* ── FAQ ──────────────────────────────────────────── */
+  .faq { background: var(--gray-50); border-top: 1px solid var(--gray-100); }
+  .faq-list { max-width: 680px; margin: 40px auto 0; }
+  .faq-item {
+    border-bottom: 1px solid var(--gray-100);
+    padding: 20px 0;
+  }
+  .faq-q {
+    font-weight: 700; font-size: 15px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px;
+  }
+  .faq-q::after { content: '+'; font-size: 20px; color: var(--red); flex-shrink: 0; }
+  .faq-q.open::after { content: '−'; }
+  .faq-a {
+    font-size: 14px; color: var(--gray-600); line-height: 1.65;
+    margin-top: 10px; display: none;
+  }
+  .faq-a.open { display: block; }
+
+  /* ── CTA FINAL ────────────────────────────────────── */
+  .cta-final {
+    background: var(--red); color: var(--white);
+    text-align: center; padding: 72px 24px;
+  }
+  .cta-final h2 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: bold; margin-bottom: 16px; line-height: 1.2;
+  }
+  .cta-final p { font-size: 18px; opacity: 0.85; margin-bottom: 36px; }
+  .btn-white {
+    background: var(--white); color: var(--red);
+    padding: 16px 40px; border-radius: 8px;
+    font-size: 17px; font-weight: 700; cursor: pointer; border: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
+  .cta-final .cta-sub { font-size: 13px; opacity: 0.65; margin-top: 14px; }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  footer {
+    background: var(--black); color: rgba(255,255,255,0.4);
+    text-align: center; padding: 28px 24px;
+    font-size: 13px; line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ── RESPONSIVE ────────────────────────────────────── */
+  @media(max-width: 600px) {
+    .stats-grid { grid-template-columns: 1fr; gap: 24px; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
+    .stat-item:last-child { border-bottom: none; }
+    nav .nav-logo span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  🔥 Offre de lancement : <span>-40% ce week-end seulement</span> — Places limitées
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span style="color:var(--red)">▶</span>
+    <span>TikTok<span class="dot">.</span>Monétisé</span>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+    Obtenir le Guide →
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Guide mis à jour — 2025
+  </div>
+  <h1>Lance et <em>monétise</em> ton TikTok depuis l'Afrique</h1>
+  <p class="hero-sub">
+    Le guide étape par étape pour créer un compte, contourner les restrictions géographiques
+    et commencer à gagner de l'argent avec TikTok — même si tu pars de zéro.
+  </p>
+  <div class="hero-cta-group">
+    <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+      Télécharger le Guide — 9 900 FCFA
+    </button>
+    <button class="btn-ghost" onclick="document.getElementById('contenu').scrollIntoView({behavior:'smooth'})">
+      Voir le contenu ↓
+    </button>
+  </div>
+  <p class="hero-note">📥 PDF immédiat • 📱 Lisible sur mobile • ✅ Adapté à l'Afrique</p>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Chapitres complets</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0 →</div>
+      <div class="stat-label">Monétisation pas à pas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">🌍</div>
+      <div class="stat-label">Spécial Afrique + VPN inclus</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLÈME -->
+<section class="problem">
+  <div class="container">
+    <p class="section-eyebrow">Le problème</p>
+    <h2 class="section-title">Tu veux gagner de l'argent avec TikTok,<br>mais tu bloques sur…</h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="icon">🌐</div>
+        <h3>Les restrictions géographiques</h3>
+        <p>TikTok bloque la monétisation dans beaucoup de pays africains. Tu ne sais pas comment contourner ça.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">💳</div>
+        <h3>Comment recevoir l'argent</h3>
+        <p>PayPal, Wise, Payoneer… tu ne sais pas quel outil utiliser ni comment l'ouvrir depuis l'Afrique.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">📉</div>
+        <h3>Pas de vues, pas d'abonnés</h3>
+        <p>Tu postes des vidéos mais elles ne décollent pas. Tu ne comprends pas l'algorithme TikTok.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🤷</div>
+        <h3>Par où commencer ?</h3>
+        <p>Il y a trop d'informations contradictoires sur internet. Tu ne sais pas sur quoi te fier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENU EBOOK -->
+<section class="content-section" id="contenu">
+  <div class="container">
+    <p class="section-eyebrow">Ce que tu vas apprendre</p>
+    <h2 class="section-title">12 chapitres pour maîtriser TikTok de A à Z</h2>
+    <p class="section-sub">Un guide structuré, clair, avec des étapes concrètes et des exemples adaptés à la réalité africaine.</p>
+    <div class="chapters-grid">
+      <div class="chapter-card"><div class="chapter-num">01</div><div class="chapter-info"><h4>Pourquoi TikTok depuis l'Afrique ?</h4><p>L'opportunité réelle et pourquoi c'est le bon moment d'agir.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">02</div><div class="chapter-info"><h4>Ce dont tu as besoin</h4><p>Matériel, comptes annexes, et configuration initiale.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">03</div><div class="chapter-info"><h4>Choisir et configurer ton VPN</h4><p>Comparatif des meilleurs VPNs, gratuits et payants.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">04</div><div class="chapter-info"><h4>Créer ton compte étape par étape</h4><p>Du téléchargement à la première publication, rien n'est oublié.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">05</div><div class="chapter-info"><h4>Optimiser ton profil</h4><p>Photo, bio, niche : comment te démarquer dès le premier jour.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">06</div><div class="chapter-info"><h4>Les programmes de monétisation</h4><p>Creator Fund, Shop, Lives, Brand Deals — tout est expliqué.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">07</div><div class="chapter-info"><h4>TikTok Creativity Program</h4><p>Comment rejoindre le programme depuis un pays africain.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">08</div><div class="chapter-info"><h4>TikTok Shop & Affiliation</h4><p>Vendre des produits sans stock grâce à l'affiliation.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">09</div><div class="chapter-info"><h4>Les Lives et cadeaux virtuels</h4><p>Comment convertir les cadeaux en argent réel via Wise.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">10</div><div class="chapter-info"><h4>Stratégies de croissance rapide</h4><p>De 0 à 10 000 abonnés : la méthode prouvée.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">11</div><div class="chapter-info"><h4>Erreurs à éviter absolument</h4><p>Ce qui fait suspendre un compte — et comment l'éviter.</p></div></div>
+      <div class="chapter-card"><div class="chapter-num">12</div><div class="chapter-info"><h4>Plan d'action 30 jours</h4><p>Semaine par semaine, de la création aux premiers revenus.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POUR QUI -->
+<section class="for-who">
+  <div class="container">
+    <p class="section-eyebrow">Pour qui ?</p>
+    <h2 class="section-title">Ce guide est fait pour toi si…</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="emoji">🌱</div>
+        <h4>Tu pars de zéro</h4>
+        <p>Jamais créé de compte TikTok, pas de problème.</p>
+      </div>
+      <div class="audience-card">
+        <div class="emoji">🌍</div>
+        <h4>Tu es en Afrique</h4>
+        <p>Guide adapté : Côte d'Ivoire, Sénégal, Cameroun, RDC, Nigeria…</p>
+      </div>
+      <div class="audience-card">
+        <div class="emoji">📱</div>
+        <h4>Tu as juste un smartphone</h4>
+        <p>Pas d'ordi, pas de studio. Un téléphone suffit.</p>
+      </div>
+      <div class="audience-card">
+        <div class="emoji">💰</div>
+        <h4>Tu veux des revenus réels</h4>
+        <p>Pas du trafic gratuit — de l'argent en dollars ou en euros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus-section">
+  <div class="container">
+    <p class="section-eyebrow" style="color:var(--gold)">Bonus inclus</p>
+    <h2 class="section-title">En plus du guide, tu reçois</h2>
+    <p class="section-sub">Des ressources pratiques pour aller encore plus vite.</p>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div class="bonus-icon">📋</div>
+        <h4>Checklist de démarrage</h4>
+        <p>Une liste de contrôle imprimable pour ne rien oublier lors de la création de ton compte.</p>
+        <span class="bonus-badge">GRATUIT</span>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">🔑</div>
+        <h4>Liste des VPNs testés</h4>
+        <p>Les VPNs qui fonctionnent vraiment depuis l'Afrique en 2025, avec codes promo.</p>
+        <span class="bonus-badge">GRATUIT</span>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">📅</div>
+        <h4>Calendrier de contenu 30 jours</h4>
+        <p>Un plan de publication jour par jour pour maximiser ta croissance au démarrage.</p>
+        <span class="bonus-badge">GRATUIT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="testimonials">
+  <div class="container">
+    <p class="section-eyebrow">Témoignages</p>
+    <h2 class="section-title">Ils ont appliqué la méthode</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"En 3 semaines j'ai atteint 1 000 abonnés. Le chapitre sur le VPN m'a sauvé, je bloquais depuis des mois sur ce problème."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:var(--red)">A</div>
+          <div><div class="testi-name">Aminata D.</div><div class="testi-loc">Dakar, Sénégal</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Premier retrait de 47$ via Wise après seulement 1 mois. Le plan d'action 30 jours est vraiment efficace. Je recommande à 100%."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:var(--cyan); color:var(--black)">K</div>
+          <div><div class="testi-name">Kofi M.</div><div class="testi-loc">Accra, Ghana</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Je ne savais même pas qu'on pouvait faire des Lives monétisés depuis le Cameroun. Ce guide a changé ma façon de voir les réseaux sociaux."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:var(--gold); color:var(--black)">C</div>
+          <div><div class="testi-name">Carine T.</div><div class="testi-loc">Douala, Cameroun</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIX -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <p class="section-eyebrow">Tarif</p>
+    <h2 class="section-title">Un investissement, une fois</h2>
+    <p class="section-sub" style="margin:0 auto">Pas d'abonnement. Tu paies une seule fois et tu gardes le guide à vie.</p>
+    <div class="price-card">
+      <div class="price-header">
+        <h3>Guide Complet TikTok Monétisé</h3>
+        <p>PDF immédiat · Adapté Afrique · Bonus inclus</p>
+      </div>
+      <div class="price-body">
+        <div class="price-old">16 500 FCFA</div>
+        <div class="price-main"><span class="price-currency"></span>9 900 <span style="font-size:20px;color:var(--gray-600)">FCFA</span></div>
+        <div class="price-note">Prix de lancement — Offre limitée</div>
+        <div class="price-features">
+          <div class="price-feature"><span class="check">✓</span> Guide PDF complet (12 chapitres)</div>
+          <div class="price-feature"><span class="check">✓</span> Guide VPN étape par étape</div>
+          <div class="price-feature"><span class="check">✓</span> Tutoriel Wise & Payoneer</div>
+          <div class="price-feature"><span class="check">✓</span> Stratégie croissance 0 → 10 000</div>
+          <div class="price-feature"><span class="check">✓</span> Plan d'action 30 jours</div>
+          <div class="price-feature"><span class="check">✓</span> Checklist + Calendrier de contenu</div>
+          <div class="price-feature"><span class="check">✓</span> Mises à jour gratuites à vie</div>
+        </div>
+        <button class="price-cta">
+          🛒 Obtenir le Guide maintenant
+        </button>
+        <div class="price-guarantee">
+          🔒 Paiement sécurisé &nbsp;·&nbsp; 📥 Livraison immédiate par email
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <p class="section-eyebrow" style="text-align:center">FAQ</p>
+    <h2 class="section-title" style="text-align:center">Questions fréquentes</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Est-ce que ça fonctionne vraiment depuis l'Afrique ?</div>
+        <div class="faq-a">Oui. Le guide est spécialement conçu pour les créateurs africains. Il inclut des solutions spécifiques pour contourner les restrictions géographiques de TikTok, notamment via VPN, avec des tutoriels détaillés.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">J'ai besoin de quoi pour commencer ?</div>
+        <div class="faq-a">Juste un smartphone et une connexion internet. Même un téléphone milieu de gamme (Tecno, Infinix, Xiaomi) suffit. Aucun matériel professionnel requis pour commencer.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Comment je vais recevoir le guide ?</div>
+        <div class="faq-a">Immédiatement après le paiement, tu reçois un email avec le lien de téléchargement du PDF. Le guide s'ouvre sur mobile, tablette ou ordinateur.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">En combien de temps est-ce que je peux monétiser ?</div>
+        <div class="faq-a">Les premiers revenus (cadeaux en Lives) sont accessibles dès 1 000 abonnés, soit environ 3 à 6 semaines avec la méthode du guide. Le Creator Fund demande 10 000 abonnés, atteignables en 2 à 3 mois avec le plan fourni.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Le VPN est-il payant ?</div>
+        <div class="faq-a">Le guide inclut des VPNs 100% gratuits qui fonctionnent (ProtonVPN, Windscribe). Des options payantes plus performantes sont aussi recommandées pour ceux qui veulent plus de stabilité.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Est-ce légal de créer un compte TikTok avec un VPN ?</div>
+        <div class="faq-a">L'utilisation d'un VPN est légale dans la quasi-totalité des pays africains. Cette pratique est courante et largement utilisée par des milliers de créateurs sur le continent.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <h2>Prêt à lancer ton TikTok monétisé ?</h2>
+    <p>Arrête de regarder les autres réussir. C'est ton tour.</p>
+    <button class="btn-white" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+      Obtenir le Guide — 9 900 FCFA
+    </button>
+    <p class="cta-sub">📥 Livraison immédiate · 🔒 Paiement sécurisé · 🌍 Adapté Afrique</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>TikTok Monétisé — Guide Complet Afrique</strong><br>
+  © 2025 · Tous droits réservés<br>
+  Ce guide est un produit éducatif indépendant. Il n'est pas affilié à TikTok ou ByteDance.
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const a = q.nextElementSibling;
+      const isOpen = q.classList.contains('open');
+      document.querySelectorAll('.faq-q').forEach(el => {
+        el.classList.remove('open');
+        el.nextElementSibling.classList.remove('open');
+      });
+      if (!isOpen) {
+        q.classList.add('open');
+        a.classList.add('open');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
